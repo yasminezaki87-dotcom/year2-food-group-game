@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Year 2 Science: Food Groups, Functions & Healthy Choices</title>
+<style>
+  :root {
+    --bg: #f4f9f9;
+    --card: #ffffff;
+    --primary: #2b7a78;
+    --primary-dark: #17252a;
+    --accent: #ff9f1c;
+    --green: #2ec4b6;
+    --red: #e71d36;
+    --text: #1f2933;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #e0f7fa 0%, #fffde7 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  header {
+    width: 100%;
+    max-width: 1080px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 14px 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  h1 { margin: 0; font-size: 1.4rem; color: var(--primary-dark); }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button.tab-btn {
+    border: 2px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button.tab-btn.active, button.tab-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .sound-btn {
+    border: 2px solid #64748b;
+    background: #f8fafc;
+    color: #334155;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .score-box {
+    background: #fff3cd;
+    border: 2px solid var(--accent);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #7c4d00;
+  }
+
+  .game-container {
+    width: 100%;
+    max-width: 1080px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+    text-align: center;
+  }
+  .instruction {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  .spotlight {
+    background: #f0fdfa;
+    border: 3px dashed var(--primary);
+    border-radius: 20px;
+    padding: 18px;
+    max-width: 350px;
+    margin: 0 auto 22px auto;
+    transition: transform 0.2s;
+  }
+  .food-emoji { font-size: 4.2rem; line-height: 1.1; }
+  .food-name { font-size: 1.6rem; font-weight: 800; margin-top: 6px; color: var(--primary-dark); }
+  .progress-tag { font-size: 0.9rem; color: #52606d; margin-top: 4px; font-weight: 600; }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  @media (max-width: 700px) {
+    .grid-4, .grid-2 { grid-template-columns: 1fr; }
+  }
+  .choice-card {
+    border: 3px solid #d9e2ec;
+    border-radius: 18px;
+    padding: 18px 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 125px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  }
+  .choice-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    background: #f8fafc;
+  }
+  .choice-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  .choice-icon { font-size: 2.2rem; margin-bottom: 6px; }
+  .choice-title { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+  .choice-sub { font-size: 0.92rem; color: #52606d; margin-top: 4px; }
+
+  .feedback {
+    margin-top: 18px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    min-height: 38px;
+    border-radius: 12px;
+    padding: 8px 12px;
+  }
+  .feedback.correct { color: #0f766e; background: #ccfbf1; }
+  .feedback.wrong { color: #b91c1c; background: #fee2e2; }
+
+  .next-btn, .restart-btn {
+    margin-top: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 26px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255,159,28,0.4);
+  }
+  .next-btn:hover, .restart-btn:hover { background: #e68a00; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍎 Year 2 Science: Food Groups & Functions</h1>
+  <div class="controls">
+    <button class="tab-btn active" id="btn-groups" onclick="setMode('groups')">Round 1: Food Groups</button>
+    <button class="tab-btn" id="btn-functions" onclick="setMode('functions')">Round 2: Body Functions</button>
+    <button class="tab-btn" id="btn-healthy" onclick="setMode('healthy')">Bonus: Healthy vs. Unhealthy</button>
+    <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">🔊 Sound: ON</button>
+    <div class="score-box">⭐ Stars: <span id="score">0</span></div>
+  </div>
+</header>
+
+<div class="game-container">
+  <div id="play-area">
+    <div class="instruction" id="instruction-text">Which food group does this food belong to?</div>
+
+    <div class="spotlight">
+      <div class="food-emoji" id="food-emoji">🍎</div>
+      <div class="food-name" id="food-name">Apple</div>
+      <div class="progress-tag" id="progress-tag">Question 1 of 14</div>
+    </div>
+
+    <div class="grid-4" id="choices-grid"></div>
+
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn hidden" id="next-btn" onclick="nextQuestion()">Next Food ➡️</button>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <div style="font-size: 4.5rem;">🏆</div>
+    <h2 style="font-size: 2rem; color: var(--primary-dark);">Amazing Job, Year 2!</h2>
+    <p style="font-size: 1.3rem; font-weight: 700;">Total Stars Earned: <span id="final-score">0</span></p>
+    <button class="restart-btn" onclick="restartCurrentMode()">Play This Round Again 🔄</button>
+    <button class="next-btn" style="margin-left: 10px;" onclick="nextRound()">Next Round 🚀</button>
+  </div>
+</div>
+
+<script>
+  // Web Audio Sound Effects (No external audio files needed)
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+  }
+
+  function playTone(freqs, durations, type = 'sine') {
+    if (!soundEnabled) return;
+    initAudio();
+    let startTime = audioCtx.currentTime;
+    freqs.forEach((f, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f, startTime);
+      gain.gain.setValueAtTime(0.18, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + durations[i]);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + durations[i]);
+      startTime += durations[i] * 0.85;
+    });
+  }
+
+  function playCorrectSound() {
+    playTone([523.25, 659.25, 783.99], [0.12, 0.12, 0.25], 'triangle');
+  }
+
+  function playWrongSound() {
+    playTone([240, 185], [0.18, 0.28], 'sawtooth');
+  }
+
+  function playFanfareSound() {
+    playTone([523.25, 659.25, 783.99, 1046.5], [0.12, 0.12, 0.14, 0.4], 'triangle');
+  }
+
+  // Round 1 & 2 Data
+  const foodItems = [
+    { name: "Apple", emoji: "🍎", group: 0, func: 1 },
+    { name: "Carrot", emoji: "🥕", group: 0, func: 1 },
+    { name: "Banana", emoji: "🍌", group: 0, func: 1 },
+    { name: "Chicken", emoji: "🍗", group: 1, func: 0 },
+    { name: "Fish", emoji: "🐟", group: 1, func: 0 },
+    { name: "Eggs", emoji: "🥚", group: 1, func: 0 },
+    { name: "Meat", emoji: "🥩", group: 1, func: 0 },
+    { name: "Bread", emoji: "🍞", group: 2, func: 3 },
+    { name: "Rice", emoji: "🍚", group: 2, func: 3 },
+    { name: "Pasta", emoji: "🍝", group: 2, func: 3 },
+    { name: "Potato", emoji: "🥔", group: 2, func: 3 },
+    { name: "Milk", emoji: "🥛", group: 3, func: 2 },
+    { name: "Cheese", emoji: "🧀", group: 3, func: 2 },
+    { name: "Yogurt", emoji: "🍨", group: 3, func: 2 }
+  ];
+
+  // Bonus Round Data (Healthy vs Unhealthy)
+  const healthyItems = [
+    { name: "Apple", emoji: "🍎", ans: 0, tip: "Fruits keep us healthy and strong!" },
+    { name: "French Fries", emoji: "🍟", ans: 1, tip: "Too much fried food is unhealthy — eat only sometimes!" },
+    { name: "Fish", emoji: "🐟", ans: 0, tip: "Fish helps build our body!" },
+    { name: "Lollipop / Candy", emoji: "🍭", ans: 1, tip: "Too much sugar hurts our teeth!" },
+    { name: "Milk", emoji: "🥛", ans: 0, tip: "Milk gives us strong teeth and bones!" },
+    { name: "Soda / Fizzy Drink", emoji: "🥤", ans: 1, tip: "Fizzy drinks have lots of sugar — water or milk is healthier!" },
+    { name: "Broccoli", emoji: "🥦", ans: 0, tip: "Vegetables prevent us from falling sick easily!" },
+    { name: "Donut", emoji: "🍩", ans: 1, tip: "Sugary treats are 'sometimes' foods, not everyday healthy foods!" },
+    { name: "Eggs", emoji: "🥚", ans: 0, tip: "Eggs help build our muscles and body!" },
+    { name: "Potato Chips", emoji: "🥔", ans: 1, tip: "Packaged chips have lots of salt and oil!" },
+    { name: "Banana", emoji: "🍌", ans: 0, tip: "Bananas give us healthy energy and vitamins!" },
+    { name: "Chocolate Cake", emoji: "🍰", ans: 1, tip: "Cake is a sweet treat for special occasions!" }
+  ];
+
+  const groupChoices = [
+    { num: "1", icon: "🥦🍓", title: "Fruits & Vegetables", sub: "Apples, carrots, bananas..." },
+    { num: "2", icon: "🍗🥚", title: "Meat, Chicken, Egg & Fish", sub: "Body-building foods" },
+    { num: "3", icon: "🍞🍚", title: "Bread, Pasta, Rice & Potato", sub: "Starchy energy foods" },
+    { num: "4", icon: "🥛🧀", title: "Milk & Dairy", sub: "Milk, cheese, yogurt" }
+  ];
+
+  const functionChoices = [
+    { num: "1", icon: "💪", title: "Build Our Body", sub: "Helps us grow & build muscles" },
+    { num: "2", icon: "🛡️", title: "Keep Healthy & Prevent Falling Sick Easily", sub: "Protects our body from germs" },
+    { num: "3", icon: "🦷🦴", title: "Strong Teeth & Bones", sub: "Keeps bones and teeth hard" },
+    { num: "4", icon: "⚡🏃", title: "Give Us Energy", sub: "Helps us run, play & think" }
+  ];
+
+  const healthyChoices = [
+    { num: "1", icon: "🥗✅", title: "Healthy Food", sub: "Good for our body every day!" },
+    { num: "2", icon: "🍭⚠️", title: "Unhealthy / Sometimes Food", sub: "Too much sugar, salt, or oil" }
+  ];
+
+  let mode = 'groups';
+  let deck = [];
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+
+  function shuffle(array) {
+    return array.slice().sort(() => Math.random() - 0.5);
+  }
+
+  function setMode(newMode) {
+    mode = newMode;
+    document.getElementById('btn-groups').classList.toggle('active', mode === 'groups');
+    document.getElementById('btn-functions').classList.toggle('active', mode === 'functions');
+    document.getElementById('btn-healthy').classList.toggle('active', mode === 'healthy');
+    restartCurrentMode();
+  }
+
+  function restartCurrentMode() {
+    deck = mode === 'healthy' ? shuffle(healthyItems) : shuffle(foodItems);
+    currentIndex = 0;
+    answered = false;
+    document.getElementById('play-area').classList.remove('hidden');
+    document.getElementById('end-screen').classList.add('hidden');
+    renderQuestion();
+  }
+
+  function nextRound() {
+    if (mode === 'groups') setMode('functions');
+    else if (mode === 'functions') setMode('healthy');
+    else setMode('groups');
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const item = deck[currentIndex];
+    document.getElementById('food-emoji').textContent = item.emoji;
+    document.getElementById('food-name').textContent = item.name;
+    document.getElementById('progress-tag').textContent = `Food ${currentIndex + 1} of ${deck.length}`;
+    document.getElementById('feedback').textContent = "";
+    document.getElementById('feedback').className = "feedback";
+    document.getElementById('next-btn').classList.add('hidden');
+
+    if (mode === 'groups') {
+      document.getElementById('instruction-text').textContent = `Round 1: Which food group does "${item.name}" belong to?`;
+    } else if (mode === 'functions') {
+      document.getElementById('instruction-text').textContent = `Round 2: How does "${item.name}" help our body?`;
+    } else {
+      document.getElementById('instruction-text').textContent = `Bonus Round: Is "${item.name}" Healthy or Unhealthy?`;
+    }
+
+    const choices = mode === 'groups' ? groupChoices : (mode === 'functions' ? functionChoices : healthyChoices);
+    const grid = document.getElementById('choices-grid');
+    grid.className = mode === 'healthy' ? 'grid-2' : 'grid-4';
+    grid.innerHTML = "";
+
+    choices.forEach((c, idx) => {
+      const card = document.createElement('div');
+      card.className = 'choice-card';
+      card.onclick = () => checkAnswer(idx, card);
+      card.innerHTML = `
+        <div class="choice-badge">${c.num}</div>
+        <div class="choice-icon">${c.icon}</div>
+        <div class="choice-title">${c.title}</div>
+        <div class="choice-sub">${c.sub}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function checkAnswer(selectedIndex, cardEl) {
+    if (answered) return;
+    const item = deck[currentIndex];
+    const correctIndex = mode === 'groups' ? item.group : (mode === 'functions' ? item.func : item.ans);
+    const fb = document.getElementById('feedback');
+
+    if (selectedIndex === correctIndex) {
+      answered = true;
+      score++;
+      document.getElementById('score').textContent = score;
+      cardEl.style.borderColor = "#0f766e";
+      cardEl.style.background = "#ccfbf1";
+      playCorrectSound();
+
+      if (mode === 'healthy') {
+        fb.textContent = `🌟 Spot on! ${item.tip}`;
+      } else {
+        const label = mode === 'groups' ? groupChoices[correctIndex].title : functionChoices[correctIndex].title;
+        fb.textContent = `🌟 Spot on! ${item.name} → ${label}!`;
+      }
+      fb.className = "feedback correct";
+      document.getElementById('next-btn').classList.remove('hidden');
+    } else {
+      cardEl.style.borderColor = "#e71d36";
+      cardEl.style.background = "#fee2e2";
+      playWrongSound();
+      fb.textContent = "🤔 Not quite! Try another box!";
+      fb.className = "feedback wrong";
+    }
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex >= deck.length) {
+      document.getElementById('play-area').classList.add('hidden');
+      document.getElementById('end-screen').classList.remove('hidden');
+      document.getElementById('final-score').textContent = score;
+      playFanfareSound();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  restartCurrentMode();
+</script>
+</body>
+</html>
